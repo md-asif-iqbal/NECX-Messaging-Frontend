@@ -1,11 +1,12 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useChatStore } from '../stores/useChatStore'
 import { fmtTime } from '../utils/format'
 
 export default function MessageBubble({ msg }) {
-  const { edit, remove } = useChatStore()
+  const { edit, remove, sender } = useChatStore()
   const [isEditing, setIsEditing] = useState(false)
   const [text, setText] = useState(msg.text)
+  const isMine = useMemo(() => (msg.sender || msg.userId) === sender, [msg.sender, msg.userId, sender])
 
   const onSave = async () => {
     const t = text.trim()
@@ -41,10 +42,12 @@ export default function MessageBubble({ msg }) {
           <div className="mt-2 flex items-center gap-3 text-[11px] sm:text-xs" style={{ color: 'var(--muted)' }}>
             <span>{msg.sender || 'me'} · {fmtTime(msg.createdAt)}</span>
             {msg._optimistic && <span className="badge">sending…</span>}
-            <div className="ml-auto flex gap-1 sm:gap-2">
-              <button className="badge hover:opacity-80" onClick={() => setIsEditing(true)}>Edit</button>
-              <button className="badge hover:opacity-80" onClick={() => remove(msg.id)} style={{ color: 'var(--danger)' }}>Delete</button>
-            </div>
+            {isMine && (
+              <div className="ml-auto flex gap-1 sm:gap-2">
+                <button className="badge hover:opacity-80" onClick={() => setIsEditing(true)}>Edit</button>
+                <button className="badge hover:opacity-80" onClick={() => remove(msg.id)} style={{ color: 'var(--danger)' }}>Delete</button>
+              </div>
+            )}
           </div>
         </>
       )}
