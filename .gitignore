@@ -1,0 +1,15 @@
+
+/node_modules
+/dist
+/.env
+/.DS_Store
+/.vscode
+/.idea
+/npm-debug.log
+/yarn-error.log
+/.pnp
+.pnp.js
+.pnp.cjs
+/.pnp.loader.mjs
+/.pnp.loader.mjs.map
+/.pnp.loader.cjs                
